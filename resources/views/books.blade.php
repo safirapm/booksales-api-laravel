@@ -22,13 +22,13 @@
                 <th>Stock</th>
             </tr>
         </thead>
-        @foreach ($books as $item)
+        @foreach ($books as $book)
         <tbody>
             <tr>
-                <td>{{ $item['title'] }}</td>
-                <td>{{ $item['description'] }}</td>
-                <td>{{ $item['price'] }}</td>
-                <td>{{ $item['stock'] }}</td>
+                <td>{{ $book['title'] }}</td>
+                <td>{{ $book['description'] }}</td>
+                <td>{{ $book['price'] }}</td>
+                <td>{{ $book['stock'] }}</td>
             </tr>
         </tbody>
         @endforeach

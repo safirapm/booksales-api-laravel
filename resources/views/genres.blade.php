@@ -13,15 +13,15 @@
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Genre Type</th>
+                <th>Genre</th>
+                <th>Description</th>
             </tr>
         </thead>
-        @foreach ($genres as $item)
+        @foreach ($genres as $genre)
         <tbody>
             <tr>
-                <td>{{ $item['id'] }}</td>
-                <td>{{ $item['genre'] }}</td>
+                <td>{{ $genre['name'] }}</td>
+                <td>{{ $genre['description'] }}</td>
             </tr>
         </tbody>
         @endforeach

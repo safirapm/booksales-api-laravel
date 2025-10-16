@@ -13,15 +13,15 @@
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th>ID</th>
                 <th>Author Name</th>
+                <th>Description</th>
             </tr>
         </thead>
-        @foreach ($authors as $item)
+        @foreach ($authors as $author)
         <tbody>
             <tr>
-                <td>{{ $item['id'] }}</td>
-                <td>{{ $item['author'] }}</td>
+                <td>{{ $author['name'] }}</td>
+                <td>{{ $author['description'] }}</td>
             </tr>
         </tbody>
         @endforeach

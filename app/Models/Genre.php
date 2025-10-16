@@ -6,31 +6,32 @@ use Illuminate\Database\Eloquent\Model;
 
 class Genre extends Model
 {
-    private $genres = [
-        [
-            'id' => 1,
-            'genre' => 'Dystopia'
-        ],
-        [
-            'id' => 2,
-            'genre' => 'Fiction'
-        ],
-        [
-            'id' => 3,
-            'genre' => 'Non-Fiction'
-        ],
-        [
-            'id' => 4,
-            'genre' => 'Romance'
-        ],
-        [
-            'id' => 5,
-            'genre' => 'Mystery'
-        ],
-    ];
+    protected $table = 'genres';
+    // private $genres = [
+    //     [
+    //         'name' => 'Dystopia',
+    //         'description' => 'A genre of an imagined world or society in which people lead wretched, dehumanized, fearful lives.'
+    //     ],
+    //     [
+    //         'name' => 'Fiction',
+    //         'description' => 'A literary work based on imagination and not necessarily on facts.'
+    //     ],
+    //     [
+    //         'name' => 'Non-Fiction',
+    //         'description' => 'A literary work based on facts and real events.'
+    //     ],
+    //     [
+    //         'name' => 'Romance',
+    //         'description' => 'A genre that primarily focuses on the relationship and romantic love between two people.'
+    //     ],
+    //     [
+    //         'name' => 'Mystery',
+    //         'description' => 'A genre where the nature of an event, usually a murder or other crime, remains mysterious until the end of the story.'
+    //     ],
+    // ];
 
-    public function getGenres()
-    {
-        return $this->genres;
-    }
+    // public function getGenres()
+    // {
+    //     return $this->genres;
+    // }
 }
