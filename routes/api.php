@@ -19,4 +19,4 @@ Route::post('/genres', [GenreController::class, 'store']);
 
 
 Route::get('/authors', [AuthorController::class, 'index']);
-Route::post('/authors', [GenreController::class, 'store']);
+Route::post('/authors', [AuthorController::class, 'store']);
