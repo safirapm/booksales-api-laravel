@@ -55,4 +55,82 @@ class AuthorController extends Controller
             'data' => $author
         ], 201);
     }
+
+    public function show(string $id)
+    {
+        $author = Author::find($id);
+
+        if (!$author) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        };
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Get detail resource',
+            'data' => $author
+        ], 200);
+    }
+
+    public function update(string $id, Request $request)
+    {
+        // 1. Mencari data
+        $author = Author::find($id);
+
+        if (!$author) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        }
+
+        // 2. Validasi data
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:150',
+            'description' => 'required|string|',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'sucess' => 'False',
+                'message' => $validator->errors()
+            ], 422);
+        }
+
+        // 3. Siapkan data yang ingin diperbarui
+        $data = [
+            'name' => $request->name,
+            'description' => $request->description,
+        ];
+
+        // 4. Update data baru ke database
+        $author->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Resource updated successfully',
+            'data' => $author
+        ], 200);
+    }
+
+    public function destroy(string $id)
+    {
+        $author = Author::find($id);
+
+        if (!$author) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        };
+
+        $author->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Resource deleted successfully'
+        ], 200);
+    }
 }

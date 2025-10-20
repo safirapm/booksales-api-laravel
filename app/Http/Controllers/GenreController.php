@@ -54,4 +54,82 @@ class GenreController extends Controller
             'data' => $genre
         ], 201);
     }
+
+    public function show(string $id)
+    {
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        };
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Get detail resource',
+            'data' => $genre
+        ], 200);
+    }
+
+    public function update(string $id, Request $request)
+    {
+        // 1. Mencari data
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        }
+
+        // 2. Validasi data
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:150',
+            'description' => 'required|string|',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'sucess' => 'False',
+                'message' => $validator->errors()
+            ], 422);
+        }
+
+        // 3. Siapkan data yang ingin diperbarui
+        $data = [
+            'name' => $request->name,
+            'description' => $request->description,
+        ];
+
+        // 4. Update data baru ke database
+        $genre->update($data);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Resource updated successfully',
+            'data' => $genre
+        ], 200);
+    }
+
+    public function destroy(string $id)
+    {
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Resource not found'
+            ], 404);
+        };
+
+        $genre->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Delete resource successful'
+        ], 200);
+    }
 }
