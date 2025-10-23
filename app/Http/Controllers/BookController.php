@@ -11,7 +11,7 @@ class BookController extends Controller
 {
     public function index()
     {
-        $books = Book::all();
+        $books = Book::all();;
 
         if ($books->isEmpty()) {
             return response()->json([
@@ -126,7 +126,7 @@ class BookController extends Controller
             'price' => $request->price,
             'stock' => $request->stock,
             'genre_id' => $request->genre_id,
-            'author_id' => $request->author_id
+            'author_id' => $request->author_id,
         ];
 
         // 4. Handle image (upload & delete image)
