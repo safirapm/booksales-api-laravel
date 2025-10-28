@@ -16,6 +16,7 @@ class AuthController extends Controller
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users',
+            'username' => 'required|string|min:4|max:15',
             'password' => 'required|min:8'
         ]);
 
@@ -28,6 +29,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'username' => $request->username,
             'password' => bcrypt($request->password)
         ]);
 
@@ -81,7 +83,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        // Try 
+        // Try
         // 1. Invalidate token
         // 2. Cek isSuccess
 
