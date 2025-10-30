@@ -12,26 +12,26 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Route auth
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
-Route::apiResource('/books', BookController::class);
-Route::apiResource('/genres', GenreController::class);
-Route::apiResource('/authors', AuthorController::class);
+// After login
+Route::middleware(['auth:api'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:api');
 
-// Route::apiResource('/transactions', [TransactionController::class, 'transactions']);
+    Route::post('/transactions', [TransactionController::class, 'store']);
+    Route::get('/transactions/{id}', [TransactionController::class, 'show']);
+});
 
-// Route::middleware(['role:customer'])->group(function () {
-//     Route::apiResource('/transactions', TransactionController::class)->only(['index', 'store', 'show']);
-//     Route::apiResource('/books', BookController::class)->only(['store', 'update', 'show']);
-//     Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'show']);
-//     Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'show']);
-// });
+// Public
+Route::apiResource('/books', BookController::class)->only(['index', 'show']);
+Route::apiResource('/genres', GenreController::class)->only(['index', 'show']);
+Route::apiResource('/authors', AuthorController::class)->only(['index', 'show']);
 
-// Route::middleware(['role:admin'])->group(function () {
-//     Route::apiResource('/books', BookController::class)->only(['index', 'destroy']);
-//     Route::apiResource('/genres', GenreController::class)->only(['index', 'destroy']);
-//     Route::apiResource('/authors', AuthorController::class)->only(['index', 'destroy']);
-//     Route::apiResource('/transactions', TransactionController::class)->only(['update', 'destroy']);
-// });
+Route::middleware(['role:admin'])->group(function () {
+    Route::apiResource('/books', BookController::class)->only(['store', 'update', 'destroy']);
+    Route::apiResource('/genres', GenreController::class)->only(['store', 'update', 'destroy']);;
+    Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);;
+    Route::apiResource('/transactions', TransactionController::class)->only(['index', 'update', 'destroy']);;
+});
